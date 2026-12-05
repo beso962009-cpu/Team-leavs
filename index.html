@@ -505,3 +505,61 @@
 
       <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
     </form>
+  </div>
+</div>
+
+<!-- Main Workspace -->
+<main class="container hidden" id="appMain">
+  <div class="rules-strip">
+    <span class="rule-chip">الضباط: 25 يوم سنوياً</span>
+    <span class="rule-chip">المعاونون: 21 يوم سنوياً</span>
+    <span class="rule-chip">تجديد تلقائي كل عام جديد</span>
+    <span class="rule-chip">أقصى إجازة: 10 أيام</span>
+    <span class="rule-chip">فاصل 3 أشهر داخل نفس العام</span>
+    <span class="rule-chip">فرد واحد فقط في إجازة باليوم</span>
+  </div>
+
+  <div class="grid-main">
+    <!-- Left Column: Calendar + Booking Form -->
+    <div>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">النتيجة التفاعلية المشتركة</h2>
+          <span class="member-meta">انقر يوم البداية ثم يوم النهاية</span>
+        </div>
+
+        <div class="cal-nav">
+          <button class="btn btn-light btn-sm" id="prevMonth">الشهر السابق</button>
+          <span class="cal-month-label" id="calMonthLabel"></span>
+          <button class="btn btn-light btn-sm" id="nextMonth">الشهر التالي</button>
+        </div>
+
+        <div class="cal-grid" id="calGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">حجز فترة إجازة</h2>
+        </div>
+
+        <div class="alert" id="bookingAlert"></div>
+
+        <form id="bookingForm">
+          <div class="field">
+            <label for="bookingMemberCode">العضو</label>
+            <select id="bookingMemberCode"></select>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="startDate">من تاريخ</label>
+              <input type="date" id="startDate" required />
+            </div>
+            <div class="field">
+              <label for="endDate">إلى تاريخ</label>
+              <input type="date" id="endDate" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            تأكيد وحجز الإ
