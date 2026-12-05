@@ -473,11 +473,11 @@
 <div class="login-backdrop" id="loginScreen">
   <div class="login-card">
     <h2>تسجيل الدخول للمنظومة</h2>
-    <p>أدخل كود العضو وكلمة السر للوصول إلى النتيجة المشتركة.</p>
+    <p>اختر الكود وأدخل كلمة السر للدخول إلى النتيجة المشتركة.</p>
 
     <div class="alert err" id="loginError"></div>
 
-    <form id="loginForm" onsubmit="handleLoginSubmit(event); return false;">
+    <div id="loginBox">
       <div class="field">
         <label for="loginCode">كود العضو</label>
         <select id="loginCode">
@@ -495,7 +495,7 @@
 
       <div class="field">
         <label for="loginPassword">كلمة السر</label>
-        <input type="password" id="loginPassword" placeholder="الافتراضية: 1234" />
+        <input type="text" id="loginPassword" value="1234" placeholder="الافتراضية: 1234" />
       </div>
 
       <div class="hint-box">
@@ -503,8 +503,8 @@
         كلمة السر الافتراضية للجميع: <strong>1234</strong> | المسؤول: <strong>31</strong>.
       </div>
 
-      <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
-    </form>
+      <button type="button" id="loginSubmitBtn" onclick="enterApp()" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
+    </div>
   </div>
 </div>
 
@@ -550,74 +550,4 @@
             <select id="bookingMemberCode"></select>
           </div>
 
-          <div class="form-row">
-            <div class="field">
-              <label for="startDate">من تاريخ</label>
-              <input type="date" id="startDate" required />
-            </div>
-            <div class="field">
-              <label for="endDate">إلى تاريخ</label>
-              <input type="date" id="endDate" required />
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-            تأكيد وحجز الإجازة
-          </button>
-        </form>
-      </section>
-    </div>
-
-    <!-- Right Column: Team Roster + Scheduled Leaves -->
-    <div>
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">أفراد الفريق (9) — رصيد <span id="rosterYearLabel"></span></h2>
-          <span class="badge badge-admin hidden" id="adminModeBadge">وضع المسؤول</span>
-        </div>
-        <div class="members-list" id="membersList"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">الإجازات المسجلة</h2>
-        </div>
-        <div class="leaves-list" id="leavesList"></div>
-      </section>
-    </div>
-  </div>
-</main>
-
-<!-- Modal: Edit Member (Admin only) -->
-<div class="modal-backdrop" id="editMemberModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>تعديل بيانات العضو</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('editMemberModal')">✕</button>
-    </div>
-    <form id="editMemberForm">
-      <input type="hidden" id="editOriginalCode" />
-      <div class="field">
-        <label for="editCode">الكود</label>
-        <input type="text" id="editCode" required />
-      </div>
-      <div class="field">
-        <label for="editName">الاسم الظاهر</label>
-        <input type="text" id="editName" required />
-      </div>
-      <div class="field">
-        <label for="editRole">الفئة والرصيد السنوي</label>
-        <select id="editRole">
-          <option value="officer">ضابط (25 يوم سنوياً)</option>
-          <option value="assistant">معاون (21 يوم سنوياً)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="editLastLeave">تاريخ آخر دوري أو إجازة سابقة</label>
-        <input type="date" id="editLastLeave" />
-      </div>
-      <div class="field" style="display: flex; align-items: center; gap: 8px;">
-        <input type="checkbox" id="editResetPass" style="width: auto;" />
-        <label for="editResetPass" style="margin: 0;">إعادة تعيين كلمة السر إلى الافتراضية (1234)</label>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">حفظ التعديلات
+          <div
