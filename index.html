@@ -1,1347 +1,977 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-<link rel="icon" type="image/png" sizes="512x512" href="./icon.png">
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="theme-color" content="#0f172a" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content=" دورى الفريق الأول" />
-<title>دورى الفريق الأول</title>
-<style>
-  :root {
-    --bg: #f1f5f9;
-    --card: #ffffff;
-    --ink: #0f172a;
-    --muted: #64748b;
-    --line: #e2e8f0;
-    --primary: #0f172a;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --ok: #15803d;
-    --ok-bg: #dcfce7;
-    --warn: #b45309;
-    --warn-bg: #fef3c7;
-    --err: #b91c1c;
-    --err-bg: #fee2e2;
-    --radius: 14px;
-  }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="دوري الفريق الأول" />
+  <meta name="application-name" content="دوري الفريق الأول" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon.png" />
+  <title>دوري الفريق الأول</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --radius: 14px;
+    }
 
-  * { box-sizing: border-box; }
+    * { box-sizing: border-box; }
 
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.55;
-    padding-bottom: 48px;
-  }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
 
-  .topbar {
-    background: var(--primary);
-    color: #fff;
-    padding: 14px 18px;
-    position: sticky;
-    top: 0;
-    z-index: 40;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
-  }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
 
-  .brand-badge {
-    background: var(--accent);
-    color: #fff;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 4px 10px;
-    border-radius: 999px;
-  }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
 
-  .brand h1 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 700;
-  }
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-  .topbar-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
+    .session-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-  .status-pill {
-    font-size: 12px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.12);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
 
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #4ade80;
-    display: inline-block;
-  }
+    .badge.admin {
+      background: #fef3c7;
+      color: #92400e;
+    }
 
-  .dot.local { background: #fbbf24; }
+    button, input, select {
+      font: inherit;
+    }
 
-  button, input, select {
-    font-family: inherit;
-    font-size: 14px;
-  }
+    button {
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
 
-  .btn {
-    border: 1px solid transparent;
-    border-radius: 10px;
-    padding: 7px 12px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+    button:hover { background: #f8fafc; }
 
-  .btn:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #1d4ed8; }
+    button.primary:hover { opacity: 0.92; }
 
-  .btn-light { background: #fff; color: var(--ink); border-color: var(--line); }
-  .btn-light:hover { background: #f8fafc; }
+    button.danger {
+      background: var(--err-bg);
+      color: var(--err);
+      border-color: #fecaca;
+    }
 
-  .btn-ghost {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.18);
-  }
-  .btn-ghost:hover { background: rgba(255, 255, 255, 0.18); }
+    button.small {
+      padding: 5px 10px;
+      font-size: 0.82rem;
+    }
 
-  .btn-danger { background: var(--err-bg); color: var(--err); border-color: #fecaca; }
-  .btn-danger:hover { background: #fecaca; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
 
-  .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+    @media (min-width: 900px) {
+      .grid-2 { grid-template-columns: 1.15fr 0.85fr; }
+    }
 
-  .container {
-    max-width: 1240px;
-    margin: 18px auto 0;
-    padding: 0 14px;
-  }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
 
-  /* Login Overlay */
-  .login-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.72);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
-    padding: 16px;
-  }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
 
-  .login-card {
-    background: var(--card);
-    border-radius: 18px;
-    width: 100%;
-    max-width: 420px;
-    padding: 24px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-  }
+    .rules-list {
+      margin: 0;
+      padding-right: 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
-  .login-card h2 { margin: 0 0 6px; font-size: 20px; }
-  .login-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .rules-list li { margin-bottom: 6px; }
 
-  .field { margin-bottom: 14px; }
-  .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-  .field input, .field select {
-    width: 100%;
-    padding: 9px 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: #fff;
-  }
+    .members-table-wrap {
+      overflow-x: auto;
+    }
 
-  .hint-box {
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 10px;
-    padding: 10px 12px;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 14px;
-  }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
 
-  .grid-main {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 16px;
-    align-items: start;
-  }
+    th, td {
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
 
-  @media (max-width: 960px) {
-    .grid-main { grid-template-columns: 1fr; }
-  }
+    th {
+      color: var(--muted);
+      font-size: 0.82rem;
+      background: #f8fafc;
+    }
 
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    margin-bottom: 16px;
-  }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
 
-  .card-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-  }
+    @media (min-width: 560px) {
+      .form-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+    }
 
-  .card-title { margin: 0; font-size: 16px; font-weight: 700; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
 
-  .rules-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
+    input, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+    }
 
-  .rule-chip {
-    background: var(--accent-soft);
-    color: #1e40af;
-    border: 1px solid #bfdbfe;
-    border-radius: 999px;
-    padding: 4px 11px;
-    font-size: 12px;
-    font-weight: 600;
-  }
+    .alert {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
 
-  /* Calendar */
-  .cal-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 12px;
-    gap: 8px;
-  }
+    .alert.ok { background: var(--ok-bg); color: var(--ok); }
+    .alert.err { background: var(--err-bg); color: var(--err); }
+    .alert.warn { background: var(--warn-bg); color: var(--warn); }
 
-  .cal-month-label { font-weight: 700; font-size: 15px; }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
 
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
-  }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
 
-  .cal-dow {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    padding: 4px 0;
-  }
+    .cal-dow {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
 
-  .cal-day {
-    min-height: 62px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 6px;
-    background: #fff;
-    cursor: pointer;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: 0.12s ease;
-    position: relative;
-  }
+    .cal-day {
+      min-height: 58px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 5px;
+      font-size: 0.8rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-  .cal-day:hover:not(.empty):not(.booked) {
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
+    .cal-day.empty {
+      background: #f8fafc;
+      border-style: dashed;
+    }
 
-  .cal-day.empty {
-    background: #f8fafc;
-    border-style: dashed;
-    cursor: default;
-  }
+    .cal-day.booked {
+      background: var(--accent-soft);
+      border-color: #93c5fd;
+    }
 
-  .cal-day.selected {
-    background: #dbeafe;
-    border-color: var(--accent);
-    box-shadow: inset 0 0 0 1px var(--accent);
-  }
+    .cal-day .num { font-weight: 700; }
 
-  .cal-day.booked {
-    background: #fff1f2;
-    border-color: #fecdd3;
-    cursor: not-allowed;
-  }
+    .cal-day .tag {
+      font-size: 0.72rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 6px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-  .day-num {
-    font-size: 13px;
-    font-weight: 700;
-  }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
 
-  .day-tag {
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 5px;
-    border-radius: 6px;
-    background: #ffe4e6;
-    color: #9f1239;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    .modal-backdrop.open { display: flex; }
 
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+    .modal {
+      background: var(--card);
+      border-radius: var(--radius);
+      max-width: 440px;
+      width: 100%;
+      padding: 18px;
+      border: 1px solid var(--line);
+    }
 
-  @media (max-width: 520px) {
-    .form-row { grid-template-columns: 1fr; }
-  }
+    .modal h3 { margin: 0 0 10px; }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
+    }
 
-  .alert {
-    padding: 10px 12px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 12px;
-    display: none;
-  }
-
-  .alert.show { display: block; }
-  .alert.err { background: var(--err-bg); color: var(--err); border: 1px solid #fecaca; }
-  .alert.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid #bbf7d0; }
-  .alert.warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
-
-  /* Members list */
-  .members-list {
-    display: grid;
-    gap: 8px;
-  }
-
-  .member-item {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    background: #fff;
-  }
-
-  .member-item.is-me {
-    border-color: var(--accent);
-    background: #f8fbff;
-  }
-
-  .member-main {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .member-name-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  .badge-officer { background: #e0e7ff; color: #3730a3; }
-  .badge-assistant { background: #f1f5f9; color: #334155; }
-  .badge-admin { background: #fef08a; color: #854d0e; }
-  .badge-me { background: #dcfce7; color: #166534; }
-
-  .member-meta {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .leaves-list {
-    display: grid;
-    gap: 8px;
-    max-height: 340px;
-    overflow-y: auto;
-  }
-
-  .leave-row {
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 9px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-  }
-
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 23, 42, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 90;
-    padding: 16px;
-  }
-
-  .modal-backdrop.open { display: flex; }
-
-  .modal-card {
-    background: #fff;
-    border-radius: 16px;
-    width: 100%;
-    max-width: 440px;
-    padding: 20px;
-    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
-  }
-
-  .modal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-
-  .modal-head h3 { margin: 0; font-size: 16px; }
-
-  .hidden { display: none !important; }
-</style>
+    .hidden { display: none !important; }
+  </style>
 </head>
 <body>
-
-<header class="topbar">
-  <div class="brand">
-    <span class="brand-badge">APP</span>
-    <h1>دورى الفريق الأول (9 أفراد)</h1>
-  </div>
-
-  <div class="topbar-actions">
-    <span class="status-pill" id="syncStatus">
-      <span class="dot local" id="syncDot"></span>
-      <span id="syncText">حفظ محلي نشط</span>
-    </span>
-    <span class="status-pill" id="currentUserPill">غير مسجل</span>
-    <button class="btn btn-ghost btn-sm" id="btnOpenDb">ربط قاعدة بيانات</button>
-    <button class="btn btn-ghost btn-sm" id="btnOpenPass">تغيير كلمة السر</button>
-    <button class="btn btn-ghost btn-sm" id="btnInstallHelp">تثبيت التطبيق</button>
-    <button class="btn btn-light btn-sm" id="btnLogout">خروج</button>
-  </div>
-</header>
-
-<!-- Login Screen -->
-<div class="login-backdrop" id="loginScreen">
-  <div class="login-card">
-    <h2>تسجيل الدخول للمنظومة</h2>
-    <p>أدخل كود العضو وكلمة السر للوصول إلى النتيجة المشتركة.</p>
-
-    <div class="alert err" id="loginError"></div>
-
-    <form id="loginForm">
-      <div class="field">
-        <label for="loginCode">كود العضو</label>
-        <select id="loginCode">
-          <option value="11">11 — ضابط (25 يوم)</option>
-          <option value="21">21 — ضابط (25 يوم)</option>
-          <option value="31">31 — ضابط / مسؤول النظام Admin (25 يوم)</option>
-          <option value="41">41 — ضابط (25 يوم)</option>
-          <option value="51">51 — ضابط (25 يوم)</option>
-          <option value="61">61 — ضابط (25 يوم)</option>
-          <option value="71">71 — معاون (21 يوم)</option>
-          <option value="81">81 — معاون (21 يوم)</option>
-          <option value="91">91 — معاون (21 يوم)</option>
-        </select>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <h1>دوري الفريق الأول</h1>
+        <p id="syncStatus">السنة النشطة: <strong id="activeYearLabel"></strong> • جاري المزامنة...</p>
       </div>
-
-      <div class="field">
-        <label for="loginPassword">كلمة السر</label>
-        <input type="password" id="loginPassword" placeholder="الافتراضية: 1234" required />
+      <div class="session-box">
+        <span id="currentUserBadge" class="badge">زائر (عرض فقط)</span>
+        <button id="openLoginBtn" class="primary small">تسجيل الدخول</button>
+        <button id="logoutBtn" class="small hidden">خروج</button>
       </div>
+    </div>
 
-      <div class="hint-box">
-        الأكواد: <strong>11, 21, 31, 41, 51, 61</strong> (ضباط - 25 يوم) و <strong>71, 81, 91</strong> (معاونون - 21 يوم).<br />
-        كلمة السر الافتراضية للجميع: <strong>1234</strong> | المسؤول: <strong>31</strong>.
-      </div>
-
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
-    </form>
-  </div>
-</div>
-
-<!-- Main Workspace -->
-<main class="container hidden" id="appMain">
-  <div class="rules-strip">
-    <span class="rule-chip">الضباط: 25 يوم سنوياً</span>
-    <span class="rule-chip">المعاونون: 21 يوم سنوياً</span>
-    <span class="rule-chip">أقصى إجازة: 10 أيام</span>
-    <span class="rule-chip">فاصل 3 أشهر بعد آخر دوري/إجازة</span>
-    <span class="rule-chip">فرد واحد فقط في إجازة باليوم</span>
-  </div>
-
-  <div class="grid-main">
-    <!-- Left Column: Calendar + Booking Form -->
-    <div>
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">النتيجة التفاعلية المشتركة</h2>
-          <span class="member-meta">انقر يوم البداية ثم يوم النهاية</span>
-        </div>
-
-        <div class="cal-nav">
-          <button class="btn btn-light btn-sm" id="prevMonth">الشهر السابق</button>
-          <span class="cal-month-label" id="calMonthLabel"></span>
-          <button class="btn btn-light btn-sm" id="nextMonth">الشهر التالي</button>
-        </div>
-
-        <div class="cal-grid" id="calGrid"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">حجز فترة إجازة</h2>
-        </div>
-
-        <div class="alert" id="bookingAlert"></div>
-
-        <form id="bookingForm">
-          <div class="field">
-            <label for="bookingMemberCode">العضو</label>
-            <select id="bookingMemberCode"></select>
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>
+          <span>حجز إجازة جديدة</span>
+          <span id="selectedYearBadge" class="badge"></span>
+        </h2>
+        <form id="leaveForm" class="form-grid cols-2">
+          <div>
+            <label for="memberSelect">العضو</label>
+            <select id="memberSelect" required></select>
           </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="startDate">من تاريخ</label>
-              <input type="date" id="startDate" required />
-            </div>
-            <div class="field">
-              <label for="endDate">إلى تاريخ</label>
-              <input type="date" id="endDate" required />
-            </div>
+          <div>
+            <label for="startDate">تاريخ البداية</label>
+            <input type="date" id="startDate" required />
           </div>
-
-          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
-            تأكيد وحجز الإجازة
-          </button>
+          <div>
+            <label for="endDate">تاريخ النهاية</label>
+            <input type="date" id="endDate" required />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="submit" class="primary" style="width:100%;">تسجيل الإجازة</button>
+          </div>
         </form>
-      </section>
+        <div id="formAlert" class="alert hidden"></div>
+      </div>
+
+      <div class="card">
+        <h2>قواعد النظام السنوي</h2>
+        <ul class="rules-list">
+          <li>الرصيد السنوي للضباط (أكواد 11–61): <strong>25 يوماً</strong>، وللمعاونين (أكواد 71–91): <strong>21 يوماً</strong>.</li>
+          <li>يتجدد الرصيد تلقائياً مع بداية كل عام ميلادي جديد.</li>
+          <li>الحد الأقصى للإجازة الواحدة: <strong>10 أيام</strong>، ولا يُسمح بتعارض إجازتين في نفس اليوم.</li>
+          <li>فترة الانتظار بين إجازتين: <strong>3 أشهر</strong> داخل نفس العام، وتُعاد من جديد مع بداية سنة جديدة.</li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Right Column: Team Roster + Scheduled Leaves -->
-    <div>
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">أفراد الفريق (9)</h2>
-          <span class="badge badge-admin hidden" id="adminModeBadge">وضع المسؤول: 31</span>
+    <div class="card" style="margin-top:16px;">
+      <h2>
+        <span>رصيد الفريق (<span id="rosterYearText"></span>)</span>
+        <button id="addMemberBtn" class="small hidden">+ إضافة عضو</button>
+      </h2>
+      <div class="members-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الكود</th>
+              <th>الاسم</th>
+              <th>الفئة</th>
+              <th>المستهلك</th>
+              <th>المتبقي</th>
+              <th>إدارة</th>
+            </tr>
+          </thead>
+          <tbody id="membersTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="cal-header">
+        <button id="prevMonthBtn" class="small">الشهر السابق</button>
+        <h2 id="calMonthLabel" style="margin:0;"></h2>
+        <button id="nextMonthBtn" class="small">الشهر التالي</button>
+      </div>
+      <div id="calGrid" class="cal-grid"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>سجل الإجازات المسجلة</h2>
+      <div class="members-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>العضو</th>
+              <th>من</th>
+              <th>إلى</th>
+              <th>الأيام</th>
+              <th>السنة</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="leavesTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>تسجيل الدخول</h3>
+      <div class="form-grid">
+        <div>
+          <label for="loginCode">الكود</label>
+          <input type="text" id="loginCode" placeholder="مثال: 31" />
         </div>
-        <div class="members-list" id="membersList"></div>
-      </section>
-
-      <section class="card">
-        <div class="card-head">
-          <h2 class="card-title">الإجازات المسجلة</h2>
+        <div>
+          <label for="loginPass">كلمة المرور</label>
+          <input type="password" id="loginPass" placeholder="••••" />
         </div>
-        <div class="leaves-list" id="leavesList"></div>
-      </section>
+      </div>
+      <div id="loginError" class="alert err hidden"></div>
+      <div class="modal-actions">
+        <button id="closeLoginBtn">إلغاء</button>
+        <button id="submitLoginBtn" class="primary">دخول</button>
+      </div>
     </div>
   </div>
-</main>
 
-<!-- Modal: Edit Member (Admin 31 only) -->
-<div class="modal-backdrop" id="editMemberModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>تعديل بيانات العضو</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('editMemberModal')">✕</button>
-    </div>
-    <form id="editMemberForm">
-      <input type="hidden" id="editOriginalCode" />
-      <div class="field">
-        <label for="editCode">الكود</label>
-        <input type="text" id="editCode" required />
+  <!-- نافذة إضافة عضو -->
+  <div id="memberModal" class="modal-backdrop">
+    <div class="modal">
+      <h3>إضافة عضو جديد</h3>
+      <div class="form-grid">
+        <div>
+          <label for="newMemberCode">الكود</label>
+          <input type="text" id="newMemberCode" placeholder="مثال: 101" />
+        </div>
+        <div>
+          <label for="newMemberName">الاسم</label>
+          <input type="text" id="newMemberName" placeholder="اسم العضو" />
+        </div>
+        <div>
+          <label for="newMemberRole">الفئة</label>
+          <select id="newMemberRole">
+            <option value="officer">ضابط (25 يوماً/سنة)</option>
+            <option value="assistant">معاون (21 يوماً/سنة)</option>
+          </select>
+        </div>
       </div>
-      <div class="field">
-        <label for="editName">الاسم الظاهر</label>
-        <input type="text" id="editName" required />
+      <div class="modal-actions">
+        <button id="closeMemberBtn">إلغاء</button>
+        <button id="saveMemberBtn" class="primary">حفظ</button>
       </div>
-      <div class="field">
-        <label for="editRole">الفئة والرصيد</label>
-        <select id="editRole">
-          <option value="officer">ضابط (25 يوم)</option>
-          <option value="assistant">معاون (21 يوم)</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="editLastLeave">تاريخ آخر دوري أو إجازة سابقة</label>
-        <input type="date" id="editLastLeave" />
-      </div>
-      <div class="field" style="display: flex; align-items: center; gap: 8px;">
-        <input type="checkbox" id="editResetPass" style="width: auto;" />
-        <label for="editResetPass" style="margin: 0;">إعادة تعيين كلمة السر إلى الافتراضية (1234)</label>
-      </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">حفظ التعديلات</button>
-    </form>
-  </div>
-</div>
-
-<!-- Modal: Change Password -->
-<div class="modal-backdrop" id="passModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>تغيير كلمة السر</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('passModal')">✕</button>
-    </div>
-    <div class="alert" id="passAlert"></div>
-    <form id="passForm">
-      <div class="field">
-        <label for="oldPass">كلمة السر الحالية</label>
-        <input type="password" id="oldPass" required />
-      </div>
-      <div class="field">
-        <label for="newPass">كلمة السر الجديدة</label>
-        <input type="password" id="newPass" required minlength="4" />
-      </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">تحديث كلمة السر</button>
-    </form>
-  </div>
-</div>
-
-<!-- Modal: Firebase DB URL -->
-<div class="modal-backdrop" id="dbModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>ربط قاعدة بيانات Firebase للمزامنة</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('dbModal')">✕</button>
-    </div>
-    <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
-      أدخل رابط Firebase Realtime Database (مثال: https://project-default-rtdb.firebaseio.com) لمزامنة الحجوزات والبيانات لحظياً بين جميع الموبايلات.
-    </p>
-    <div class="field">
-      <label for="dbUrlInput">رابط قاعدة البيانات</label>
-      <input type="url" id="dbUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" />
-    </div>
-    <div style="display: flex; gap: 8px;">
-      <button type="button" class="btn btn-primary" id="saveDbBtn" style="flex: 1; justify-content: center;">حفظ ومزامنة</button>
-      <button type="button" class="btn btn-light" id="clearDbBtn">فصل</button>
     </div>
   </div>
-</div>
 
-<!-- Modal: Install PWA Guide -->
-<div class="modal-backdrop" id="installModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>تثبيت الصفحة كتطبيق على الهاتف</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('installModal')">✕</button>
-    </div>
-    <p style="font-size: 13px; margin-top: 0;"><strong>أندرويد (Chrome):</strong> افتح القائمة العلوية (⋮) واختر <em>تثبيت التطبيق / Add to Home screen</em>.</p>
-    <p style="font-size: 13px; margin-bottom: 0;"><strong>أيفون (Safari):</strong> اضغط زر المشاركة (مربع بسهم لأعلى) واختر <em>إضافة إلى الشاشة الرئيسية / Add to Home Screen</em>.</p>
-  </div>
-</div>
+  <script>
+    // أضف أي كود أدمن إضافي داخل المصفوفة ADMIN_CODES مثل ["31", "21"]
+    const ADMIN_CODES = ["31"];
+    const DEFAULT_PASS = "1234";
+    const MAX_LEAVE_DAYS = 10;
+    const COOLDOWN_MONTHS = 3;
+    const DB_URL = "https://days-off-9d5c4-default-rtdb.firebaseio.com/team_leaves_v2.json";
+    const SESSION_KEY = "team_leaves_session_code_v2";
 
-<script>
-const ADMIN_CODE = "31";
-const DEFAULT_PASS = "1234";
-const MAX_LEAVE_DAYS = 10;
-const COOLDOWN_MONTHS = 3;
-const STORAGE_KEY = "team_leaves_unified_v1";
-const SESSION_KEY = "team_leaves_session_code";
+    const INITIAL_MEMBERS = [
+      { code: "11", name: "11", role: "officer", password: DEFAULT_PASS },
+      { code: "21", name: "21", role: "officer", password: DEFAULT_PASS },
+      { code: "31", name: "31", role: "officer", password: DEFAULT_PASS },
+      { code: "41", name: "41", role: "officer", password: DEFAULT_PASS },
+      { code: "51", name: "51", role: "officer", password: DEFAULT_PASS },
+      { code: "61", name: "61", role: "officer", password: DEFAULT_PASS },
+      { code: "71", name: "71", role: "assistant", password: DEFAULT_PASS },
+      { code: "81", name: "81", role: "assistant", password: DEFAULT_PASS },
+      { code: "91", name: "91", role: "assistant", password: DEFAULT_PASS }
+    ];
 
-const INITIAL_MEMBERS = [
-  { code: "11", name: "11", role: "officer", quota: 25, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "21", name: "21", role: "officer", quota: 25, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "31", name: "31", role: "officer", quota: 25, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "41", name: "41", role: "officer", quota: 25, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "51", name: "51", role: "officer", quota: 25, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "61", name: "61", role: "officer", quota: 25, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "71", name: "71", role: "assistant", quota: 21, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "81", name: "81", role: "assistant", quota: 21, lastLeaveDate: "", password: DEFAULT_PASS },
-  { code: "91", name: "91", role: "assistant", quota: 21, lastLeaveDate: "", password: DEFAULT_PASS }
-];
+    let state = {
+      members: [...INITIAL_MEMBERS],
+      leaves: []
+    };
 
-let state = {
-  dbUrl: "https://days-off-9d5c4-default-rtdb.firebaseio.com",
-  members: JSON.parse(JSON.stringify(INITIAL_MEMBERS)),
-  leaves: []
-};
+    let sessionCode = localStorage.getItem(SESSION_KEY) || null;
+    let viewDate = new Date();
 
-let currentUserCode = null;
-let viewDate = new Date();
-viewDate.setDate(1);
-let clickPickStart = null;
-let pollTimer = null;
+    function getCurrentYear() {
+      return new Date().getFullYear();
+    }
 
-function loadLocal() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.members) && parsed.members.length === 9) {
-        state = {
-          dbUrl: parsed.dbUrl || "",
-          members: parsed.members,
-          leaves: Array.isArray(parsed.leaves) ? parsed.leaves : []
+    function isAdminCode(code) {
+      return ADMIN_CODES.includes(String(code));
+    }
+
+    function getAnnualAllowance(role) {
+      return role === "assistant" ? 21 : 25;
+    }
+
+    function parseDateLocal(str) {
+      const [y, m, d] = String(str).split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDateLocal(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function calcDaysInclusive(startStr, endStr) {
+      const s = parseDateLocal(startStr);
+      const e = parseDateLocal(endStr);
+      if (isNaN(s) || isNaN(e) || e < s) return 0;
+      const diffMs = e.getTime() - s.getTime();
+      return Math.floor(diffMs / 86400000) + 1;
+    }
+
+    function addMonthsDate(dateObj, months) {
+      const copy = new Date(dateObj.getFullYear(), dateObj.getMonth() + months, dateObj.getDate());
+      return copy;
+    }
+
+    // حساب الأيام المستهلكة للعضو في سنة محددة (الافتراضي: السنة الحالية)
+    function getUsedDaysForYear(memberCode, targetYear = getCurrentYear()) {
+      return state.leaves
+        .filter((lv) => String(lv.memberCode) === String(memberCode))
+        .filter((lv) => parseDateLocal(lv.startDate).getFullYear() === Number(targetYear))
+        .reduce((sum, lv) => sum + calcDaysInclusive(lv.startDate, lv.endDate), 0);
+    }
+
+    function getRemainingDaysForYear(member, targetYear = getCurrentYear()) {
+      const allowance = getAnnualAllowance(member.role);
+      const used = getUsedDaysForYear(member.code, targetYear);
+      return Math.max(0, allowance - used);
+    }
+
+    // أحدث تاريخ مرجعي للعضو داخل نفس السنة فقط لتصفير عداد الـ 3 شهور مع بداية سنة جديدة
+    function getLatestReferenceDateStrInYear(memberCode, targetYear) {
+      const sameYearLeaves = state.leaves
+        .filter((lv) => String(lv.memberCode) === String(memberCode))
+        .filter((lv) => parseDateLocal(lv.startDate).getFullYear() === Number(targetYear));
+
+      if (!sameYearLeaves.length) return null;
+
+      sameYearLeaves.sort((a, b) => parseDateLocal(b.endDate) - parseDateLocal(a.endDate));
+      return sameYearLeaves[0].endDate;
+    }
+
+    function validateLeaveRequest(memberCode, startStr, endStr) {
+      const member = state.members.find((m) => String(m.code) === String(memberCode));
+      if (!member) {
+        return { ok: false, msg: "العضو غير موجود." };
+      }
+
+      if (!startStr || !endStr) {
+        return { ok: false, msg: "يرجى تحديد تاريخ البداية والنهاية." };
+      }
+
+      const s = parseDateLocal(startStr);
+      const e = parseDateLocal(endStr);
+      if (e < s) {
+        return { ok: false, msg: "تاريخ النهاية يجب أن يكون بعد أو مساوياً لتاريخ البداية." };
+      }
+
+      if (s.getFullYear() !== e.getFullYear()) {
+        return { ok: false, msg: "يرجى تسجيل الإجازة داخل نفس العام الميلادي." };
+      }
+
+      const leaveYear = s.getFullYear();
+      const daysCount = calcDaysInclusive(startStr, endStr);
+
+      if (daysCount > MAX_LEAVE_DAYS) {
+        return { ok: false, msg: `الحد الأقصى للإجازة الواحدة هو ${MAX_LEAVE_DAYS} أيام.` };
+      }
+
+      const remainingInYear = getRemainingDaysForYear(member, leaveYear);
+      if (daysCount > remainingInYear) {
+        return {
+          ok: false,
+          msg: `الرصيد المتبقي للعضو في عام ${leaveYear} هو ${remainingInYear} يوم فقط.`
         };
       }
-    }
-  } catch (e) {}
-}
 
-function saveLocal() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
-
-function normalizeDbUrl(url) {
-  return (url || "").trim().replace(/\/+$/, "");
-}
-
-async function pushCloud() {
-  const base = normalizeDbUrl(state.dbUrl);
-  if (!base) return;
-  try {
-    await fetch(`${base}/team_leaves_state.json`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        members: state.members,
-        leaves: state.leaves,
-        updatedAt: Date.now()
-      })
-    });
-    updateSyncIndicator(true, "متصل ومزامن سحابياً");
-  } catch (e) {
-    updateSyncIndicator(false, "تعذر المزامنة السحابية");
-  }
-}
-
-async function pullCloud() {
-  const base = normalizeDbUrl(state.dbUrl);
-  if (!base) {
-    updateSyncIndicator(false, "حفظ محلي نشط");
-    return;
-  }
-  try {
-    const res = await fetch(`${base}/team_leaves_state.json?t=${Date.now()}`);
-    if (!res.ok) throw new Error("HTTP");
-    const data = await res.json();
-    if (data && Array.isArray(data.members) && data.members.length === 9) {
-      state.members = data.members;
-      state.leaves = Array.isArray(data.leaves) ? data.leaves : [];
-      saveLocal();
-      renderAll();
-      updateSyncIndicator(true, "متصل ومزامن سحابياً");
-    }
-  } catch (e) {
-    updateSyncIndicator(false, "وضع احتياطي محلي");
-  }
-}
-
-function startPolling() {
-  if (pollTimer) clearInterval(pollTimer);
-  pollTimer = setInterval(() => {
-    if (normalizeDbUrl(state.dbUrl)) pullCloud();
-  }, 5000);
-}
-
-function updateSyncIndicator(isCloud, label) {
-  const dot = document.getElementById("syncDot");
-  const text = document.getElementById("syncText");
-  dot.classList.toggle("local", !isCloud);
-  text.textContent = label;
-}
-
-function isAdmin() {
-  return currentUserCode === ADMIN_CODE;
-}
-
-function getMemberByCode(code) {
-  return state.members.find((m) => m.code === code) || null;
-}
-
-function parseDateLocal(str) {
-  if (!str) return null;
-  const [y, m, d] = str.split("-").map(Number);
-  if (!y || !m || !d) return null;
-  return new Date(y, m - 1, d);
-}
-
-function formatDateLocal(dateObj) {
-  const y = dateObj.getFullYear();
-  const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-  const d = String(dateObj.getDate()).padStart(2, "0");
-  return `${y}-${m}-${d}`;
-}
-
-function daysBetweenInclusive(startStr, endStr) {
-  const s = parseDateLocal(startStr);
-  const e = parseDateLocal(endStr);
-  if (!s || !e || e < s) return 0;
-  return Math.round((e - s) / 86400000) + 1;
-}
-
-function addMonthsDate(dateObj, months) {
-  const d = new Date(dateObj.getTime());
-  d.setMonth(d.getMonth() + months);
-  return d;
-}
-
-function getUsedDays(memberCode) {
-  return state.leaves
-    .filter((lv) => lv.memberCode === memberCode)
-    .reduce((sum, lv) => sum + daysBetweenInclusive(lv.startDate, lv.endDate), 0);
-}
-
-function getLatestReferenceDateStr(memberCode) {
-  const member = getMemberByCode(memberCode);
-  let latest = member && member.lastLeaveDate ? member.lastLeaveDate : "";
-  for (const lv of state.leaves) {
-    if (lv.memberCode === memberCode) {
-      if (!latest || lv.endDate > latest) latest = lv.endDate;
-    }
-  }
-  return latest;
-}
-
-function validateLeave(memberCode, startStr, endStr) {
-  const member = getMemberByCode(memberCode);
-  if (!member) return { ok: false, msg: "العضو غير موجود." };
-  if (!startStr || !endStr) return { ok: false, msg: "يرجى تحديد تاريخ البداية والنهاية." };
-
-  const s = parseDateLocal(startStr);
-  const e = parseDateLocal(endStr);
-  if (e < s) return { ok: false, msg: "تاريخ النهاية يجب أن يكون بعد أو مساوياً لتاريخ البداية." };
-
-  const daysCount = daysBetweenInclusive(startStr, endStr);
-  if (daysCount > MAX_LEAVE_DAYS) {
-    return { ok: false, msg: `أقصى مدة للإجازة في المرة الواحدة هي ${MAX_LEAVE_DAYS} أيام (المحدد: ${daysCount} أيام).` };
-  }
-
-  const used = getUsedDays(memberCode);
-  const remaining = member.quota - used;
-  if (daysCount > remaining) {
-    return { ok: false, msg: `الرصيد المتبقي للعضو ${member.name} هو ${remaining} يوم فقط.` };
-  }
-
-  const refStr = getLatestReferenceDateStr(  if (refStr) {
-    const refDate = parseDateLocal(refStr);
-    const eligibleDate = addMonthsDate(refDate, COOLDOWN_MONTHS);
-    if (s.getFullYear() === refDate.getFullYear() && s < eligibleDate) {
-      return {
-        ok: false,
-        msg: `يجب مرور ${COOLDOWN_MONTHS} أشهر على آخر دوري/إجازة (${refStr}) في نفس العام.`
-      };
-    }
-  }
-
-  for (const lv of state.leaves) {
-    if (startStr <= lv.endDate && endStr >= lv.startDate) {
-      const other = getMemberByCode(lv.memberCode);
-      const otherName = other ? other.name : lv.memberCode;
-      return {
-        ok: false,
-        msg: `مسموح لفرد واحد فقط بالإجازة في نفس اليوم. يوجد تعارض مع (${otherName}) في الفترة ${lv.startDate} إلى ${lv.endDate}.`
-      };
-    }
-  }
-
-  return { ok: true, daysCount };
-}
-
-function getBookingMapByDate() {
-  const map = {};
-  for (const lv of state.leaves) {
-    let cur = parseDateLocal(lv.startDate);
-    const end = parseDateLocal(lv.endDate);
-    const member = getMemberByCode(lv.memberCode);
-    const label = member ? member.name : lv.memberCode;
-    while (cur <= end) {
-      map[formatDateLocal(cur)] = { leaveId: lv.id, label, memberCode: lv.memberCode };
-      cur.setDate(cur.getDate() + 1);
-    }
-  }
-  return map;
-}
-
-function renderAll() {
-  renderCalendar();
-  renderBookingMemberSelect();
-  renderMembers();
-  renderLeaves();
-  renderTopbarUser();
-}
-
-function renderTopbarUser() {
-  const pill = document.getElementById("currentUserPill");
-  const adminBadge = document.getElementById("adminModeBadge");
-  const me = getMemberByCode(currentUserCode);
-  if (!me) {
-    pill.textContent = "غير مسجل";
-    adminBadge.classList.add("hidden");
-    return;
-  }
-  pill.textContent = `${me.name} (${me.code})${isAdmin() ? " • Admin" : ""}`;
-  adminBadge.classList.toggle("hidden", !isAdmin());
-}
-
-function renderCalendar() {
-  const grid = document.getElementById("calGrid");
-  const label = document.getElementById("calMonthLabel");
-  grid.innerHTML = "";
-
-  const year = viewDate.getFullYear();
-  const month = viewDate.getMonth();
-  const monthNames = [
-    "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
-    "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-  ];
-  label.textContent = `${monthNames[month]} ${year}`;
-
-  const dows = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
-  for (const d of dows) {
-    const el = document.createElement("div");
-    el.className = "cal-dow";
-    el.textContent = d;
-    grid.appendChild(el);
-  }
-
-  const firstDayDow = new Date(year, month, 1).getDay();
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const bookedMap = getBookingMapByDate();
-  const startVal = document.getElementById("startDate").value;
-  const endVal = document.getElementById("endDate").value;
-
-  for (let i = 0; i < firstDayDow; i++) {
-    const empty = document.createElement("div");
-    empty.className = "cal-day empty";
-    grid.appendChild(empty);
-  }
-
-  for (let day = 1; day <= daysInMonth; day++) {
-    const dateObj = new Date(year, month, day);
-    const iso = formatDateLocal(dateObj);
-    const cell = document.createElement("div");
-    cell.className = "cal-day";
-
-    const bookedInfo = bookedMap[iso];
-    if (bookedInfo) {
-      cell.classList.add("booked");
-      cell.title = `محجوز: ${bookedInfo.label}`;
-    }
-
-    if (startVal && endVal && iso >= startVal && iso <= endVal) {
-      cell.classList.add("selected");
-    } else if (startVal === iso || endVal === iso) {
-      cell.classList.add("selected");
-    }
-
-    const numEl = document.createElement("span");
-    numEl.className = "day-num";
-    numEl.textContent = day;
-    cell.appendChild(numEl);
-
-    if (bookedInfo) {
-      const tag = document.createElement("span");
-      tag.className = "day-tag";
-      tag.textContent = bookedInfo.label;
-      cell.appendChild(tag);
-    }
-
-    if (!bookedInfo) {
-      cell.addEventListener("click", () => {
-        if (!clickPickStart) {
-          clickPickStart = iso;
-          document.getElementById("startDate").value = iso;
-          document.getElementById("endDate").value = iso;
-        } else {
-          if (iso < clickPickStart) {
-            document.getElementById("startDate").value = iso;
-            document.getElementById("endDate").value = clickPickStart;
-          } else {
-            document.getElementById("startDate").value = clickPickStart;
-            document.getElementById("endDate").value = iso;
-          }
-          clickPickStart = null;
+      // فحص فترة الـ 3 شهور داخل نفس السنة فقط
+      const refStr = getLatestReferenceDateStrInYear(memberCode, leaveYear);
+      if (refStr) {
+        const refDate = parseDateLocal(refStr);
+        const eligibleDate = addMonthsDate(refDate, COOLDOWN_MONTHS);
+        if (s.getFullYear() === refDate.getFullYear() && s < eligibleDate) {
+          return {
+            ok: false,
+            msg: `يجب مرور ${COOLDOWN_MONTHS} أشهر على آخر إجازة (${refStr}) في نفس العام.`
+          };
         }
-        renderCalendar();
-      });
+      }
+
+      // منع تعارض أكثر من شخص في نفس اليوم
+      for (const lv of state.leaves) {
+        if (startStr <= lv.endDate && endStr >= lv.startDate) {
+          const other = state.members.find((m) => String(m.code) === String(lv.memberCode));
+          const otherName = other ? other.name : lv.memberCode;
+          return {
+            ok: false,
+            msg: `يوجد تعارض في التاريخ مع (${otherName}) من ${lv.startDate} إلى ${lv.endDate}.`
+          };
+        }
+      }
+
+      return { ok: true, daysCount, leaveYear };
     }
 
-    grid.appendChild(cell);
-  }
-}
-
-function renderBookingMemberSelect() {
-  const sel = document.getElementById("bookingMemberCode");
-  sel.innerHTML = "";
-  for (const m of state.members) {
-    if (!isAdmin() && m.code !== currentUserCode) continue;
-    const opt = document.createElement("option");
-    opt.value = m.code;
-    opt.textContent = `${m.name} (${m.code})`;
-    sel.appendChild(opt);
-  }
-  if (!isAdmin()) {
-    sel.value = currentUserCode;
-  }
-}
-
-function renderMembers() {
-  const list = document.getElementById("membersList");
-  list.innerHTML = "";
-
-  for (const m of state.members) {
-    const used = getUsedDays(m.code);
-    const remaining = Math.max(0, m.quota - used);
-    const refStr = getLatestReferenceDateStr(m.code);
-    const isMe = m.code === currentUserCode;
-
-    const item = document.createElement("div");
-    item.className = `member-item ${isMe ? "is-me" : ""}`;
-
-    const main = document.createElement("div");
-    main.className = "member-main";
-
-    const nameRow = document.createElement("div");
-    nameRow.className = "member-name-row";
-
-    const title = document.createElement("strong");
-    title.textContent = `${m.name} (${m.code})`;
-    nameRow.appendChild(title);
-
-    const roleBadge = document.createElement("span");
-    roleBadge.className = `badge ${m.role === "officer" ? "badge-officer" : "badge-assistant"}`;
-    roleBadge.textContent = m.role === "officer" ? "ضابط" : "معاون";
-    nameRow.appendChild(roleBadge);
-
-    if (m.code === ADMIN_CODE) {
-      const adm = document.createElement("span");
-      adm.className = "badge badge-admin";
-      adm.textContent = "Admin";
-      nameRow.appendChild(adm);
+    function getBookingMapByDate() {
+      const map = {};
+      for (const lv of state.leaves) {
+        let cur = parseDateLocal(lv.startDate);
+        const end = parseDateLocal(lv.endDate);
+        const member = state.members.find((m) => String(m.code) === String(lv.memberCode));
+        const label = member ? member.name : lv.memberCode;
+        while (cur <= end) {
+          map[formatDateLocal(cur)] = { leaveId: lv.id, label, memberCode: lv.memberCode };
+          cur.setDate(cur.getDate() + 1);
+        }
+      }
+      return map;
     }
 
-    if (isMe) {
-      const meBadge = document.createElement("span");
-      meBadge.className = "badge badge-me";
-      meBadge.textContent = "حسابي";
-      nameRow.appendChild(meBadge);
+    async function loadFromFirebase() {
+      const statusEl = document.getElementById("syncStatus");
+      try {
+        const res = await fetch(DB_URL);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.members) && data.members.length) {
+            state.members = data.members;
+          }
+          if (data && Array.isArray(data.leaves)) {
+            state.leaves = data.leaves;
+          }
+          statusEl.innerHTML = `السنة النشطة: <strong>${getCurrentYear()}</strong> • متصل بـ Firebase`;
+        } else {
+          statusEl.innerHTML = `السنة النشطة: <strong>${getCurrentYear()}</strong> • وضع محلي مؤقت`;
+        }
+      } catch (e) {
+        statusEl.innerHTML = `السنة النشطة: <strong>${getCurrentYear()}</strong> • تعذر الاتصال بالخادم`;
+      }
+      renderAll();
     }
 
-    const meta = document.createElement("div");
-    meta.className = "member-meta";
-    meta.textContent = `المتبقي: ${remaining} من ${m.quota} يوم${refStr ? ` • آخر دوري/إجازة: ${refStr}` : ""}`;
-
-    main.appendChild(nameRow);
-    main.appendChild(meta);
-    item.appendChild(main);
-
-    if (isAdmin()) {
-      const editBtn = document.createElement("button");
-      editBtn.className = "btn btn-light btn-sm";
-      editBtn.textContent = "تعديل";
-      editBtn.addEventListener("click", () => openEditMember(m.code));
-      item.appendChild(editBtn);
+    async function saveToFirebase() {
+      const statusEl = document.getElementById("syncStatus");
+      try {
+        await fetch(DB_URL, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        statusEl.innerHTML = `السنة النشطة: <strong>${getCurrentYear()}</strong> • تم الحفظ والمزامنة`;
+      } catch (e) {
+        statusEl.innerHTML = `السنة النشطة: <strong>${getCurrentYear()}</strong> • خطأ أثناء الحفظ`;
+      }
     }
 
-    list.appendChild(item);
-  }
-}
+    function showAlert(type, message) {
+      const box = document.getElementById("formAlert");
+      box.className = `alert ${type}`;
+      box.textContent = message;
+      box.classList.remove("hidden");
+    }
 
-function renderLeaves() {
-  const list = document.getElementById("leavesList");
-  list.innerHTML = "";
+    function hideAlert() {
+      document.getElementById("formAlert").classList.add("hidden");
+    }
 
-  if (!state.leaves.length) {
-    list.innerHTML = `<div class="member-meta">لا توجد إجازات مسجلة حالياً.</div>`;
-    return;
-  }
+    function renderSession() {
+      const badge = document.getElementById("currentUserBadge");
+      const loginBtn = document.getElementById("openLoginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const addMemberBtn = document.getElementById("addMemberBtn");
 
-  const sorted = [...state.leaves].sort((a, b) => a.startDate.localeCompare(b.startDate));
-  for (const lv of sorted) {
-    const member = getMemberByCode(lv.memberCode);
-    const label = member ? `${member.name} (${member.code})` : lv.memberCode;
-    const days = daysBetweenInclusive(lv.startDate, lv.endDate);
+      if (!sessionCode) {
+        badge.textContent = "زائر (عرض فقط)";
+        badge.className = "badge";
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        addMemberBtn.classList.add("hidden");
+        return;
+      }
 
-    const row = document.createElement("div");
-    row.className = "leave-row";
+      const user = state.members.find((m) => String(m.code) === String(sessionCode));
+      const admin = isAdminCode(sessionCode);
+      badge.textContent = admin
+        ? `أدمن: ${user ? user.name : sessionCode} (${sessionCode})`
+        : `عضو: ${user ? user.name : sessionCode} (${sessionCode})`;
+      badge.className = admin ? "badge admin" : "badge";
+      loginBtn.classList.add("hidden");
+      logoutBtn.classList.remove("hidden");
+      addMemberBtn.classList.toggle("hidden", !admin);
+    }
 
-    const info = document.createElement("div");
-    info.innerHTML = `<strong>${label}</strong><div class="member-meta">${lv.startDate} ← ${lv.endDate} (${days} أيام)</div>`;
-    row.appendChild(info);
+    function renderMembers() {
+      const currentYear = getCurrentYear();
+      document.getElementById("activeYearLabel").textContent = currentYear;
+      document.getElementById("selectedYearBadge").textContent = `سنة ${currentYear}`;
+      document.getElementById("rosterYearText").textContent = currentYear;
 
-    if (isAdmin() || lv.memberCode === currentUserCode) {
-      const delBtn = document.createElement("button");
-      delBtn.className = "btn btn-danger btn-sm";
-      delBtn.textContent = "إلغاء";
-      delBtn.addEventListener("click", async () => {
-        state.leaves = state.leaves.filter((x) => x.id !== lv.id);
-        saveLocal();
+      const select = document.getElementById("memberSelect");
+      const tbody = document.getElementById("membersTbody");
+      const admin = isAdminCode(sessionCode);
+
+      select.innerHTML = "";
+      tbody.innerHTML = "";
+
+      for (const m of state.members) {
+        const opt = document.createElement("option");
+        opt.value = m.code;
+        opt.textContent = `${m.name} (${m.code})`;
+        if (sessionCode && !admin && String(m.code) !== String(sessionCode)) {
+          opt.disabled = true;
+        }
+        select.appendChild(opt);
+
+        if (sessionCode && !admin) {
+          select.value = sessionCode;
+        }
+
+        const used = getUsedDaysForYear(m.code, currentYear);
+        const remaining = getRemainingDaysForYear(m, currentYear);
+        const roleLabel = m.role === "assistant" ? "معاون" : "ضابط";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${m.code}</td>
+          <td>${m.name}</td>
+          <td>${roleLabel}</td>
+          <td>${used}</td>
+          <td><strong>${remaining}</strong></td>
+          <td>
+            ${admin ? `<button class="small" onclick="renameMember('${m.code}')">تعديل الاسم</button>` : "—"}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderCalendar() {
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+      const monthNames = [
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+        "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+      ];
+      const dows = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+      document.getElementById("calMonthLabel").textContent = `${monthNames[month]} ${year}`;
+      const grid = document.getElementById("calGrid");
+      grid.innerHTML = "";
+
+      for (const d of dows) {
+        const el = document.createElement("div");
+        el.className = "cal-dow";
+        el.textContent = d;
+        grid.appendChild(el);
+      }
+
+      const firstDayDow = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const bookedMap = getBookingMapByDate();
+
+      for (let i = 0; i < firstDayDow; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateObj = new Date(year, month, day);
+        const iso = formatDateLocal(dateObj);
+        const cell = document.createElement("div");
+        cell.className = "cal-day";
+
+        const bookedInfo = bookedMap[iso];
+        if (bookedInfo) {
+          cell.classList.add("booked");
+          cell.innerHTML = `<span class="num">${day}</span><span class="tag">${bookedInfo.label}</span>`;
+        } else {
+          cell.innerHTML = `<span class="num">${day}</span>`;
+        }
+        grid.appendChild(cell);
+      }
+    }
+
+    function renderLeavesTable() {
+      const tbody = document.getElementById("leavesTbody");
+      const admin = isAdminCode(sessionCode);
+      tbody.innerHTML = "";
+
+      const sorted = [...state.leaves].sort((a, b) => parseDateLocal(b.startDate) - parseDateLocal(a.startDate));
+      for (const lv of sorted) {
+        const member = state.members.find((m) => String(m.code) === String(lv.memberCode));
+        const name = member ? member.name : lv.memberCode;
+        const days = calcDaysInclusive(lv.startDate, lv.endDate);
+        const year = parseDateLocal(lv.startDate).getFullYear();
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${name} (${lv.memberCode})</td>
+          <td>${lv.startDate}</td>
+          <td>${lv.endDate}</td>
+          <td>${days}</td>
+          <td>${year}</td>
+          <td>
+            ${admin ? `<button class="small danger" onclick="deleteLeave('${lv.id}')">حذف</button>` : "—"}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function renderAll() {
+      renderSession();
+      renderMembers();
+      renderCalendar();
+      renderLeavesTable();
+    }
+
+    window.renameMember = async function(code) {
+      if (!isAdminCode(sessionCode)) return;
+      const member = state.members.find((m) => String(m.code) === String(code));
+      if (!member) return;
+      const nextName = prompt("أدخل الاسم الجديد للعضو:", member.name);
+      if (nextName && nextName.trim()) {
+        member.name = nextName.trim();
+        await saveToFirebase();
         renderAll();
-        await pushCloud();
+      }
+    };
+
+    window.deleteLeave = async function(leaveId) {
+      if (!isAdminCode(sessionCode)) return;
+      state.leaves = state.leaves.filter((lv) => String(lv.id) !== String(leaveId));
+      await saveToFirebase();
+      renderAll();
+    };
+
+    document.getElementById("leaveForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert();
+
+      if (!sessionCode) {
+        showAlert("warn", "يرجى تسجيل الدخول أولاً لتسجيل إجازة.");
+        return;
+      }
+
+      const memberCode = document.getElementById("memberSelect").value;
+      const startStr = document.getElementById("startDate").value;
+      const endStr = document.getElementById("endDate").value;
+
+      if (!isAdminCode(sessionCode) && String(memberCode) !== String(sessionCode)) {
+        showAlert("err", "يمكنك تسجيل إجازة لحسابك فقط.");
+        return;
+      }
+
+      const check = validateLeaveRequest(memberCode, startStr, endStr);
+      if (!check.ok) {
+        showAlert("err", check.msg);
+        return;
+      }
+
+      state.leaves.push({
+        id: "lv_" + Date.now(),
+        memberCode: String(memberCode),
+        startDate: startStr,
+        endDate: endStr
       });
-      row.appendChild(delBtn);
-    }
 
-    list.appendChild(row);
-  }
-}
+      await saveToFirebase();
+      renderAll();
+      showAlert("ok", `تم تسجيل الإجازة بنجاح (${check.daysCount} أيام لعام ${check.leaveYear}).`);
+      document.getElementById("leaveForm").reset();
+      if (!isAdminCode(sessionCode)) {
+        document.getElementById("memberSelect").value = sessionCode;
+      }
+    });
 
-function showAlert(id, type, msg) {
-  const el = document.getElementById(id);
-  el.className = `alert show ${type}`;
-  el.textContent = msg;
-}
+    document.getElementById("prevMonthBtn").addEventListener("click", () => {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1);
+      renderCalendar();
+    });
 
-function hideAlert(id) {
-  const el = document.getElementById(id);
-  el.className = "alert";
-  el.textContent = "";
-}
+    document.getElementById("nextMonthBtn").addEventListener("click", () => {
+      viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1);
+      renderCalendar();
+    });
 
-function openModal(id) {
-  document.getElementById(id).classList.add("open");
-}
+    const loginModal = document.getElementById("loginModal");
+    document.getElementById("openLoginBtn").addEventListener("click", () => {
+      document.getElementById("loginError").classList.add("hidden");
+      loginModal.classList.add("open");
+    });
 
-function closeModal(id) {
-  document.getElementById(id).classList.remove("open");
-}
+    document.getElementById("closeLoginBtn").addEventListener("click", () => {
+      loginModal.classList.remove("open");
+    });
 
-function openEditMember(code) {
-  const m = getMemberByCode(code);
-  if (!m) return;
-  document.getElementById("editOriginalCode").value = m.code;
-  document.getElementById("editCode").value = m.code;
-  document.getElementById("editName").value = m.name;
-  document.getElementById("editRole").value = m.role;
-  document.getElementById("editLastLeave").value = m.lastLeaveDate || "";
-  document.getElementById("editResetPass").checked = false;
-  openModal("editMemberModal");
-}
+    document.getElementById("submitLoginBtn").addEventListener("click", () => {
+      const code = document.getElementById("loginCode").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const errEl = document.getElementById("loginError");
 
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  hideAlert("loginError");
-  const code = document.getElementById("loginCode").value;
-  const pass = document.getElementById("loginPassword").value;
+      const member = state.members.find((m) => String(m.code) === String(code));
+      const validPass = member ? (pass === (member.password || DEFAULT_PASS)) : (pass === DEFAULT_PASS);
 
-  if (normalizeDbUrl(state.dbUrl)) {
-    await pullCloud();
-  }
+      if (!code || !validPass) {
+        errEl.textContent = "الكود أو كلمة المرور غير صحيحة.";
+        errEl.classList.remove("hidden");
+        return;
+      }
 
-  const member = getMemberByCode(code);
-  const expectedPass = member && member.password ? member.password : DEFAULT_PASS;
-  if (!member || pass !== expectedPass) {
-    showAlert("loginError", "err", "الكود أو كلمة السر غير صحيحة.");
-    return;
-  }
+      sessionCode = String(code);
+      localStorage.setItem(SESSION_KEY, sessionCode);
+      loginModal.classList.remove("open");
+      renderAll();
+    });
 
-  currentUserCode = code;
-  localStorage.setItem(SESSION_KEY, code);
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("appMain").classList.remove("hidden");
-  renderAll();
-});
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      sessionCode = null;
+      localStorage.removeItem(SESSION_KEY);
+      renderAll();
+    });
 
-document.getElementById("btnLogout").addEventListener("click", () => {
-  currentUserCode = null;
-  localStorage.removeItem(SESSION_KEY);
-  document.getElementById("loginPassword").value = "";
-  document.getElementById("appMain").classList.add("hidden");
-  document.getElementById("loginScreen").classList.remove("hidden");
-});
+    const memberModal = document.getElementById("memberModal");
+    document.getElementById("addMemberBtn").addEventListener("click", () => {
+      memberModal.classList.add("open");
+    });
 
-document.getElementById("prevMonth").addEventListener("click", () => {
-  viewDate.setMonth(viewDate.getMonth() - 1);
-  renderCalendar();
-});
+    document.getElementById("closeMemberBtn").addEventListener("click", () => {
+      memberModal.classList.remove("open");
+    });
 
-document.getElementById("nextMonth").addEventListener("click", () => {
-  viewDate.setMonth(viewDate.getMonth() + 1);
-  renderCalendar();
-});
+    document.getElementById("saveMemberBtn").addEventListener("click", async () => {
+      if (!isAdminCode(sessionCode)) return;
+      const code = document.getElementById("newMemberCode").value.trim();
+      const name = document.getElementById("newMemberName").value.trim();
+      const role = document.getElementById("newMemberRole").value;
 
-document.getElementById("startDate").addEventListener("change", renderCalendar);
-document.getElementById("endDate").addEventListener("change", renderCalendar);
+      if (!code || !name) return;
+      if (state.members.some((m) => String(m.code) === code)) {
+        alert("هذا الكود مسجل بالفعل.");
+        return;
+      }
 
-document.getElementById("bookingForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  hideAlert("bookingAlert");
-  const targetCode = document.getElementById("bookingMemberCode").value;
-  if (!isAdmin() && targetCode !== currentUserCode) {
-    showAlert("bookingAlert", "err", "يمكنك حجز إجازة لحسابك فقط.");
-    return;
-  }
+      state.members.push({ code, name, role, password: DEFAULT_PASS });
+      memberModal.classList.remove("open");
+      document.getElementById("newMemberCode").value = "";
+      document.getElementById("newMemberName").value = "";
+      await saveToFirebase();
+      renderAll();
+    });
 
-  const startStr = document.getElementById("startDate").value;
-  const endStr = document.getElementById("endDate").value;
-  const check = validateLeave(targetCode, startStr, endStr);
-  if (!check.ok) {
-    showAlert("bookingAlert", "err", check.msg);
-    return;
-  }
-
-  state.leaves.push({
-    id: `lv_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    memberCode: targetCode,
-    startDate: startStr,
-    endDate: endStr
-  });
-
-  saveLocal();
-  renderAll();
-  await pushCloud();
-  showAlert("bookingAlert", "ok", `تم تسجيل الإجازة (${check.daysCount} أيام) بنجاح.`);
-});
-
-document.getElementById("editMemberForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  if (!isAdmin()) return;
-  const origCode = document.getElementById("editOriginalCode").value;
-  const newCode = document.getElementById("editCode").value.trim();
-  const newName = document.getElementById("editName").value.trim();
-  const newRole = document.getElementById("editRole").value;
-  const lastLeave = document.getElementById("editLastLeave").value;
-  const resetPass = document.getElementById("editResetPass").checked;
-
-  if (!newCode || !newName) return;
-  if (newCode !== origCode && getMemberByCode(newCode)) {
-    alert("هذا الكود مستخدم بالفعل لعضو آخر.");
-    return;
-  }
-
-  const m = getMemberByCode(origCode);
-  if (!m) return;
-
-  m.code = newCode;
-  m.name = newName;
-  m.role = newRole;
-  m.quota = newRole === "officer" ? 25 : 21;
-  m.lastLeaveDate = lastLeave || "";
-  if (resetPass) m.password = DEFAULT_PASS;
-
-  if (newCode !== origCode) {
-    for (const lv of state.leaves) {
-      if (lv.memberCode === origCode) lv.memberCode = newCode;
-    }
-    if (currentUserCode === origCode) {
-      currentUserCode = newCode;
-      localStorage.setItem(SESSION_KEY, newCode);
-    }
-  }
-
-  saveLocal();
-  closeModal("editMemberModal");
-  renderAll();
-  await pushCloud();
-});
-
-document.getElementById("btnOpenPass").addEventListener("click", () => {
-  hideAlert("passAlert");
-  document.getElementById("passForm").reset();
-  openModal("passModal");
-});
-
-document.getElementById("passForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const m = getMemberByCode(currentUserCode);
-  if (!m) return;
-  const oldPass = document.getElementById("oldPass").value;
-  const newPass = document.getElementById("newPass").value;
-  const currentPass = m.password || DEFAULT_PASS;
-
-  if (oldPass !== currentPass) {
-    showAlert("passAlert", "err", "كلمة السر الحالية غير صحيحة.");
-    return;
-  }
-
-  m.password = newPass;
-  saveLocal();
-  await pushCloud();
-  showAlert("passAlert", "ok", "تم تحديث كلمة السر بنجاح.");
-  setTimeout(() => closeModal("passModal"), 700);
-});
-
-document.getElementById("btnOpenDb").addEventListener("click", () => {
-  document.getElementById("dbUrlInput").value = state.dbUrl || "";
-  openModal("dbModal");
-});
-
-document.getElementById("saveDbBtn").addEventListener("click", async () => {
-  state.dbUrl = normalizeDbUrl(document.getElementById("dbUrlInput").value);
-  saveLocal();
-  closeModal("dbModal");
-  if (state.dbUrl) {
-    await pullCloud();
-    await pushCloud();
-    startPolling();
-  } else {
-    updateSyncIndicator(false, "حفظ محلي نشط");
-  }
-});
-
-document.getElementById("clearDbBtn").addEventListener("click", () => {
-  state.dbUrl = "";
-  document.getElementById("dbUrlInput").value = "";
-  saveLocal();
-  updateSyncIndicator(false, "حفظ محلي نشط");
-  closeModal("dbModal");
-});
-
-document.getElementById("btnInstallHelp").addEventListener("click", () => {
-  openModal("installModal");
-});
-
-loadLocal();
-startPolling();
-
-const savedSession = localStorage.getItem(SESSION_KEY);
-if (savedSession && getMemberByCode(savedSession)) {
-  currentUserCode = savedSession;
-  document.getElementById("loginScreen").classList.add("hidden");
-  document.getElementById("appMain").classList.remove("hidden");
-  renderAll();
-  if (normalizeDbUrl(state.dbUrl)) pullCloud();
-}
-</script>
+    loadFromFirebase();
+  </script>
 </body>
 </html>
