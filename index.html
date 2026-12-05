@@ -863,13 +863,13 @@ function validateLeave(memberCode, startStr, endStr) {
   }
 
   const refStr = getLatestReferenceDateStr(memberCode);
-  if (refStr) {
+     if (refStr) {
     const refDate = parseDateLocal(refStr);
     const eligibleDate = addMonthsDate(refDate, COOLDOWN_MONTHS);
-    if (s < eligibleDate) {
+    if (s.getFullYear() === refDate.getFullYear() && s < eligibleDate) {
       return {
         ok: false,
-        msg: `يجب مرور ${COOLDOWN_MONTHS} أشهر على آخر دوري/إجازة (${refStr}). أقل تاريخ مسموح للبداية هو ${formatDateLocal(eligibleDate)}.`
+        msg: `يجب مرور ${COOLDOWN_MONTHS} أشهر على آخر دوري/إجازة (${refStr}) في نفس العام.`
       };
     }
   }
