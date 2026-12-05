@@ -477,7 +477,7 @@
 
     <div class="alert err" id="loginError"></div>
 
-    <form id="loginForm" onsubmit="return handleLoginSubmit(event);">
+    <form id="loginForm" onsubmit="handleLoginSubmit(event); return false;">
       <div class="field">
         <label for="loginCode">كود العضو</label>
         <select id="loginCode">
@@ -495,7 +495,7 @@
 
       <div class="field">
         <label for="loginPassword">كلمة السر</label>
-        <input type="password" id="loginPassword" placeholder="الافتراضية: 1234" required />
+        <input type="password" id="loginPassword" placeholder="الافتراضية: 1234" />
       </div>
 
       <div class="hint-box">
@@ -503,7 +503,7 @@
         كلمة السر الافتراضية للجميع: <strong>1234</strong> | المسؤول: <strong>31</strong>.
       </div>
 
-      <button type="submit" id="loginSubmitBtn" onclick="handleLoginSubmit(event)" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
+      <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; justify-content: center;">دخول</button>
     </form>
   </div>
 </div>
@@ -620,41 +620,4 @@
         <input type="checkbox" id="editResetPass" style="width: auto;" />
         <label for="editResetPass" style="margin: 0;">إعادة تعيين كلمة السر إلى الافتراضية (1234)</label>
       </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">حفظ التعديلات</button>
-    </form>
-  </div>
-</div>
-
-<!-- Modal: Change Password -->
-<div class="modal-backdrop" id="passModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>تغيير كلمة السر</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('passModal')">✕</button>
-    </div>
-    <div class="alert" id="passAlert"></div>
-    <form id="passForm">
-      <div class="field">
-        <label for="oldPass">كلمة السر الحالية</label>
-        <input type="password" id="oldPass" required />
-      </div>
-      <div class="field">
-        <label for="newPass">كلمة السر الجديدة</label>
-        <input type="password" id="newPass" required minlength="4" />
-      </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">تحديث كلمة السر</button>
-    </form>
-  </div>
-</div>
-
-<!-- Modal: Firebase DB URL -->
-<div class="modal-backdrop" id="dbModal">
-  <div class="modal-card">
-    <div class="modal-head">
-      <h3>ربط قاعدة بيانات Firebase للمزامنة</h3>
-      <button class="btn btn-light btn-sm" onclick="closeModal('dbModal')">✕</button>
-    </div>
-    <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
-      أدخل رابط Firebase Realtime Database (مثال: https://project-default-rtdb.firebaseio.com) لمزامنة الحجوزات والبيانات لحظياً بين جميع الموبايلات.
-    </p>
-    <div class="field">
+      <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">حفظ التعديلات
