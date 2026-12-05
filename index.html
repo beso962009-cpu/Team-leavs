@@ -862,8 +862,7 @@ function validateLeave(memberCode, startStr, endStr) {
     return { ok: false, msg: `الرصيد المتبقي للعضو ${member.name} هو ${remaining} يوم فقط.` };
   }
 
-  const refStr = getLatestReferenceDateStr(memberCode);
-     if (refStr) {
+  const refStr = getLatestReferenceDateStr(  if (refStr) {
     const refDate = parseDateLocal(refStr);
     const eligibleDate = addMonthsDate(refDate, COOLDOWN_MONTHS);
     if (s.getFullYear() === refDate.getFullYear() && s < eligibleDate) {
